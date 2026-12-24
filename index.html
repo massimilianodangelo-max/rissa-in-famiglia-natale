@@ -211,7 +211,7 @@ html.padmode,body.padmode{touch-action:none;overscroll-behavior:none;-webkit-tou
 </section>
 <video id="padvid" playsinline autoplay muted></video>
 <div id="padhint">TOCCA PE' SENTI' L'AUDIO</div>
-<div id="padApp" hidden><span>Pe' giocà a <b>tutto schermo</b>: apri l'app <b>Rissa in Famiglia</b>, scegli <b>ENTRA CO' 'N CODICE</b> e scrivi <b id="padCode"></b></span><button type="button">OK</button></div>
+<div id="padApp" hidden><span>Pe' giocà a <b>tutto schermo</b>: apri l'app <b>Ar Cenone se Mena</b>, scegli <b>ENTRA CO' 'N CODICE</b> e scrivi <b id="padCode"></b></span><button type="button">OK</button></div>
 <div id="padui">
  <div class="dpad">
   <span></span><button data-b="2" aria-label="Su">▲</button><span></span>
@@ -4828,7 +4828,7 @@ requestAnimationFrame(frame);
    On a public address (e.g. GitHub Pages): a direct WebRTC link through PeerJS, no login. */
 const PUBLIC=!window.claude;
 /* auto-update on the public site: if a newer build is online, reload (only where nothing is lost) */
-const BUILD='202612241651';
+const BUILD='202612241700';
 (()=>{if(!PUBLIC||!/^https?:/.test(location.protocol))return;
  const safe=()=>!document.body.classList.contains('padmode')?['film','crawl','title','cards'].includes(G.phase):!document.hidden;
  let busy=false;
@@ -4870,7 +4870,7 @@ async function padLink(p,st,onStream){
   st(room?'Collegato':'Nun so\' collegato');
   if(room)room.onConnection(c=>st(c?'Collegato':'Me sto a collegà…'),()=>st('Nun so\' collegato'));
   return{send:b=>{last=b;if(room)room.presence({pad:p,b}).catch(()=>{})}}}
- const room=QS.get('room');let conn=null,ok=false,last=0,peer=null,retry=null;
+ const room=QS.get('room');let conn=null,ok=false,last=0,peer=null,retry=null,pendAt=0;
  const again=()=>{clearTimeout(retry);retry=setTimeout(()=>{retry=null;connect()},1500)};
  let Peer=null;
  const mkPeer=()=>{try{peer&&peer.destroy()}catch(e){}peer=new Peer(PCFG);
@@ -4879,11 +4879,14 @@ async function padLink(p,st,onStream){
   peer.on('error',e=>{const t=e&&e.type;if(t!=='peer-unavailable'&&conn&&conn.open)return; // the direct link to the game still works
    ok=false;st(t==='peer-unavailable'?'Er gioco nun se trova, riprovo…':'Riprovo…');again()});
   peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}})};
- const connect=()=>{if(!Peer)return;if(!peer||peer.destroyed){mkPeer();return}if(conn&&conn.open&&ok)return;if(peer.disconnected){try{peer.reconnect()}catch(e){}return again()}if(!peer.open)return again()
-  st('Me sto a collegà…');try{conn&&conn.close()}catch(e){}const c=peer.connect(room,{reliable:true});conn=c;
+ const connect=()=>{if(!Peer)return;if(!peer||peer.destroyed){mkPeer();return}if(conn&&conn.open&&ok)return;
+  // a link still being set up is left alone: Safari takes several seconds to open one
+  if(conn&&!conn.open&&performance.now()-pendAt<20000)return;
+  if(peer.disconnected){try{peer.reconnect()}catch(e){}return again()}if(!peer.open)return again()
+  st('Me sto a collegà…');try{conn&&conn.close()}catch(e){}const c=peer.connect(room,{reliable:true});conn=c;pendAt=performance.now();
   c.on('open',()=>{if(conn!==c)return;ok=true;st('Collegato');c.send({p,b:last,v:WANTV})});
   c.on('close',()=>{if(conn!==c)return;ok=false;st('Riprovo…');again()});c.on('error',()=>{if(conn!==c)return;ok=false;again()});
-  setTimeout(()=>{if(conn===c&&!c.open){try{c.close()}catch(e){}conn=null;again()}},8000)};
+  setTimeout(()=>{if(conn===c&&!c.open){try{c.close()}catch(e){}conn=null;again()}},20000)};
  try{Peer=await loadPeer();mkPeer()}catch(e){st('Nun so\' collegato')}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!ok)connect()});
  setInterval(()=>{if(peer&&!peer.destroyed&&peer.disconnected){try{peer.reconnect()}catch(e){}}if(!ok&&!retry)connect()},5000);
