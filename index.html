@@ -127,6 +127,20 @@ html.padmode,body.padmode{touch-action:none;overscroll-behavior:none;-webkit-tou
 </style>
 </head>
 <body>
+<script>/* runs first, on its own: a controller link shows the controller even if the game code below fails,
+   and any error is written on screen so it can be photographed */
+(function(){var errs=window.__errs=[];
+ function add(m){if(errs.length<4)errs.push(String(m).slice(0,160))}
+ addEventListener('error',function(e){add((e.message||'errore')+(e.lineno?' @'+e.lineno+':'+e.colno:''))});
+ addEventListener('unhandledrejection',function(e){var r=e.reason;add('promessa: '+(r&&r.message||r))});
+ var pad=/[?&]pad=[12](&|$)/.test(location.search)&&/[?&]room=/.test(location.search);
+ if(pad){document.body.classList.add('padmode');document.documentElement.classList.add('padmode')}
+ setTimeout(function(){if(!errs.length)return;
+  var d=document.createElement('div');d.id='errBox';
+  d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;font:11px/1.5 monospace;color:#fff;background:#8a1c1c;border:2px solid #ffb0a0;border-radius:8px;padding:8px 10px;white-space:pre-wrap';
+  d.textContent="OPS, QUARCOSA S'È ROTTO. FAI 'NA FOTO A STO RIQUADRO:\n"+errs.join('\n')+'\n'+navigator.userAgent.replace(/^Mozilla\/5.0 /,'').slice(0,90);
+  d.addEventListener('click',function(){d.remove()});document.body.appendChild(d)},4000)})();
+</script>
 <div id="homeTip" hidden><span>Pe' giocà a <b>schermo intero</b>: tocca <b>Condividi</b> (er quadratino co' la freccia) e poi <b>Aggiungi a schermata Home</b>. Er gioco se apre come 'n'app, senza barre.</span><button type="button">HO CAPITO</button></div>
 <main class="cab">
  <div class="bezel"><div class="screen">
@@ -4832,7 +4846,7 @@ requestAnimationFrame(frame);
    On a public address (e.g. GitHub Pages): a direct WebRTC link through PeerJS, no login. */
 const PUBLIC=!window.claude;
 /* auto-update on the public site: if a newer build is online, reload (only where nothing is lost) */
-const BUILD='202612241721';
+const BUILD='202612241728';
 (()=>{if(!PUBLIC||!/^https?:/.test(location.protocol))return;
  const safe=()=>!document.body.classList.contains('padmode')?['film','crawl','title','cards'].includes(G.phase):!document.hidden;
  let busy=false;
@@ -4898,7 +4912,7 @@ async function padLink(p,st,onStream){
  return{send:b=>{last=b;if(ok&&conn)try{conn.send({p,b,v:WANTV})}catch(e){}}};
 }
 async function enterPad(padMode){
- document.body.classList.add('padmode');document.documentElement.classList.add('padmode');
+ window.__padReady=true;document.body.classList.add('padmode');document.documentElement.classList.add('padmode');
  {const vp=document.querySelector('meta[name=viewport]');if(vp)vp.content='width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover';
   const stop=e=>e.preventDefault();['gesturestart','gesturechange','gestureend','dblclick'].forEach(t=>document.addEventListener(t,stop,{passive:false}));
   ['touchstart','touchmove','touchend'].forEach(t=>document.addEventListener(t,e=>{if(e.cancelable)e.preventDefault()},{passive:false}));
