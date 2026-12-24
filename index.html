@@ -22,11 +22,12 @@
    PICTURE: the game canvas itself, big, inside a black bezel.
    COLOUR and TYPE: deep teal ground, mustard accent, black bezel; Press Start 2P for headings, Rubik for text.
    LAYOUT: modest title, cabinet, controls in two cards, stacked below 600px. */
-:root{color-scheme:dark;--bg:#1d1230;--bg2:#2a1b42;--ink:#f4f1e8;--mus:#e8b330;--teal:#1f8a96;--blk:#0b0b0d}
+:root{--vh:1vh;color-scheme:dark;--bg:#1d1230;--bg2:#2a1b42;--ink:#f4f1e8;--mus:#e8b330;--teal:#1f8a96;--blk:#0b0b0d}
+@supports (height:1dvh){:root{--vh:1dvh}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
-.cab{background:#000;display:flex;justify-content:center;align-items:center;min-height:100vh;min-height:100dvh}
-.screen{width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9))}
+.cab{background:#000;display:flex;justify-content:center;align-items:center;min-height:calc(var(--vh)*100)}
+.screen{width:min(100vw,calc(var(--vh)*100*16/9));width:min(100vw,calc(var(--vh)*100*16/9))}
 canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;background:#000;outline:none;cursor:pointer}
 canvas:focus-visible{outline:2px solid var(--mus);outline-offset:-2px}
 #touch{display:none;justify-content:space-between;gap:12px;padding:12px 2px 2px;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -49,7 +50,7 @@ canvas:focus-visible{outline:2px solid var(--mus);outline-offset:-2px}
 /* portrait: game on top, a big gamepad underneath */
 #rotHint{display:none}#invite{display:none}
 #touch .t-au.off{color:#ff8a7a}
-@media (orientation:portrait){.coarse .screen{width:100vw;min-height:100dvh;display:flex;flex-direction:column}.coarse .cab{min-height:100dvh;align-items:flex-start}.coarse #touch{padding-top:8px;row-gap:6px}
+@media (orientation:portrait){.coarse .screen{width:100vw;min-height:calc(var(--vh)*100);display:flex;flex-direction:column}.coarse .cab{min-height:calc(var(--vh)*100);align-items:flex-start}.coarse #touch{padding-top:8px;row-gap:6px}
  .coarse #rotHint{display:block;margin-top:auto;padding:8px 12px max(8px,env(safe-area-inset-bottom));text-align:center;font:9px/1.6 'Press Start 2P',monospace;color:var(--mus);background:#00000080;border-top:1px solid #ffffff22}
  .coarse #invite:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px max(10px,env(safe-area-inset-left)) 0;padding:6px 10px;border:2px solid #44c060;border-radius:14px;background:#0f2a18}
  #inviteBtn{font:10px/1.4 'Press Start 2P',monospace;color:#111;background:#44c060;border:0;border-radius:10px;padding:10px 12px;min-height:40px}
@@ -57,16 +58,21 @@ canvas:focus-visible{outline:2px solid var(--mus);outline-offset:-2px}
  body.padmode #rotHint,body.padmode #invite{display:none}}
 /* landscape: the game fills the height, controls float over the sides */
 @media (orientation:landscape){
- .coarse .cab{position:relative;height:100dvh;overflow:hidden;align-items:flex-start}
- .coarse .screen{width:min(100vw,calc(100dvh*16/9))}
+ .coarse .cab{position:relative;height:calc(var(--vh)*100);overflow:hidden;align-items:flex-start}
+ .coarse .screen{width:min(100vw,calc(var(--vh)*100*16/9))}
  .coarse #touch{position:absolute;inset:0;pointer-events:none;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
  .coarse #touch>*{pointer-events:auto}.coarse #touch>.pad>span,.coarse #touch>.btns>span{pointer-events:none}
  .coarse #touch{grid-template-rows:auto auto auto 1fr;grid-template-areas:'ok . pa' '. . me' '. . au' 'pad . acts'}
- .coarse .pad{--c:clamp(44px,13vh,84px)}.coarse .btns{--c:clamp(48px,15vh,92px)}
+ .coarse .pad{--c:clamp(44px,calc(var(--vh)*13),84px)}.coarse .btns{--c:clamp(48px,calc(var(--vh)*15),92px)}
  #touch .t-ok,#touch .t-pa,#touch .t-me,#touch .t-au{min-height:34px;padding:0 8px;font-size:8px}
  .coarse .pad button,.coarse #touch .t-me,.coarse #touch .t-au{background:rgba(24,26,34,.6);border-color:rgba(255,255,255,.4)}
  .coarse #touch button{opacity:.78}.coarse .pad button,.coarse #touch .t-ok,.coarse #touch .t-pa{background:rgba(24,26,34,.6);border-color:rgba(255,255,255,.4)}
  .coarse #touch button.on{opacity:1}
+}
+/* phones in landscape with little height (Safari's address bar and tab bar): MENU and AUDIO move up beside PAUSA */
+@media (orientation:landscape) and (max-height:340px){
+ .coarse #touch{grid-template-columns:auto 1fr auto auto auto;grid-template-rows:auto 1fr;grid-template-areas:'ok . au me pa' 'pad . . . acts'}
+ .coarse #touch .t-me,.coarse #touch .t-au{align-self:start;justify-self:end}
 }
 /* tablets in landscape: there is room under the game, so OK and PAUSA sit side by side at the bottom */
 @media (orientation:landscape) and (max-aspect-ratio:16/10){
@@ -91,7 +97,7 @@ body.padmode.vid #padvid{display:block;position:fixed;inset:0;width:100%;height:
 body.padmode.vid #padui{z-index:1;background:transparent}
 body.padmode.vid #padui button{opacity:.72;background-color:rgba(24,26,34,.55)}body.padmode.vid #padui button.on{opacity:1}
 /* far-away player on a phone: smaller, see-through controls in the corners, so the game stays visible */
-body.padmode.vid:not(.desk) #padui{align-items:end}body.padmode.vid:not(.desk) .dpad{--c:min(calc((100vh - 90px) / 4.2),58px);gap:4px}body.padmode.vid:not(.desk) .acts{--c:min(calc((100vh - 90px) / 3.6),62px);gap:5px}
+body.padmode.vid:not(.desk) #padui{align-items:end}body.padmode.vid:not(.desk) .dpad{--c:min(calc((var(--vh)*100 - 90px) / 4.2),58px);gap:4px}body.padmode.vid:not(.desk) .acts{--c:min(calc((var(--vh)*100 - 90px) / 3.6),62px);gap:5px}
 body.padmode.vid:not(.desk) #padui button{opacity:.5;border-width:2px}body.padmode.vid:not(.desk) #padui .acts button{font-size:7px}body.padmode.vid:not(.desk) .ptop button{padding:8px 10px;min-width:64px;font-size:10px}
 body.padmode.vid .phead{background:rgba(0,0,0,.55);border-radius:10px;padding:6px 10px}
 body.padmode.vid.muted #padhint{display:block;position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;font:9px 'Press Start 2P',monospace;color:#111;background:var(--mus);padding:8px 10px;border-radius:8px;white-space:nowrap}
@@ -105,12 +111,12 @@ body.padmode{overflow:hidden;touch-action:none;user-select:none;-webkit-user-sel
 body.padmode #padui{display:grid;position:fixed;inset:0;grid-template-columns:auto 1fr auto;grid-template-rows:auto 1fr;grid-template-areas:'top top top' 'dpad . acts';align-items:center;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));gap:8px 14px}
 #padui button{font:12px 'Press Start 2P',monospace;color:#f4f1e8;background:#2a2e38;border:3px solid #4a5060;border-radius:16px;touch-action:none;-webkit-tap-highlight-color:transparent}
 #padui button.on{background:var(--mus);color:#111;border-color:#fff}
-.dpad{grid-area:dpad;--c:min(calc((100vh - 96px) / 3.2),84px);display:grid;grid-template-columns:repeat(3,var(--c));grid-template-rows:repeat(3,var(--c));gap:6px}
+.dpad{grid-area:dpad;--c:min(calc((var(--vh)*100 - 96px) / 3.2),84px);display:grid;grid-template-columns:repeat(3,var(--c));grid-template-rows:repeat(3,var(--c));gap:6px}
 .dpad button{font-size:22px!important}
 .ptop{grid-area:top;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:10px}.ptop .okb{justify-self:start}.ptop .pab{justify-self:end}.ptop button{padding:12px 16px;min-width:88px}
 .phead{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding-top:4px}
 .phead b{font:13px 'Press Start 2P',monospace;color:var(--mus);white-space:nowrap}.phead small{font:9px 'Press Start 2P',monospace;color:#9aa3b2}.phead small.ok{color:#7fe08a}
-.acts{grid-area:acts;--c:min(calc((100vh - 96px) / 2.3),96px);display:grid;grid-template-columns:repeat(3,var(--c));grid-template-rows:repeat(2,var(--c));gap:8px}
+.acts{grid-area:acts;--c:min(calc((var(--vh)*100 - 96px) / 2.3),96px);display:grid;grid-template-columns:repeat(3,var(--c));grid-template-rows:repeat(2,var(--c));gap:8px}
 #padui .acts button{font-size:9px;line-height:2.1;padding:0}
 #padui .b-pu{background:#5a1c1c;border-color:#e04a3a}#padui .b-ca{background:#17305a;border-color:#3a8ae0}#padui .b-s1{background:#1a4a2a;border-color:#44c060}#padui .b-s2{background:#4a3a10;border-color:#e8b330}#padui .b-su{background:#3a1a52;border-color:#b060f0}
 #padui .b-pu.on{background:#e04a3a}#padui .b-ca.on{background:#3a8ae0}#padui .b-s1.on{background:#44c060}#padui .b-s2.on{background:#e8b330}#padui .b-su.on{background:#b060f0}
@@ -129,6 +135,9 @@ html.padmode,body.padmode{touch-action:none;overscroll-behavior:none;-webkit-tou
 <body>
 <script>/* runs first, on its own: a controller link shows the controller even if the game code below fails,
    and any error is written on screen so it can be photographed */
+(function(){var r=document.documentElement,vv=window.visualViewport;
+ function fit(){var h=vv?vv.height:innerHeight;if(h>0)r.style.setProperty('--vh',(h/100)+'px')}
+ fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){fit();setTimeout(fit,300);setTimeout(fit,800)});if(vv)vv.addEventListener('resize',fit)})();
 (function(){var errs=window.__errs=[];
  function add(m){if(errs.length<4)errs.push(String(m).slice(0,160))}
  addEventListener('error',function(e){add((e.message||'errore')+(e.lineno?' @'+e.lineno+':'+e.colno:''))});
@@ -4850,7 +4859,7 @@ requestAnimationFrame(frame);
    On a public address (e.g. GitHub Pages): a direct WebRTC link through PeerJS, no login. */
 const PUBLIC=!window.claude;
 /* auto-update on the public site: if a newer build is online, reload (only where nothing is lost) */
-const BUILD='202612241747';
+const BUILD='202612242345';
 (()=>{if(!PUBLIC||!/^https?:/.test(location.protocol))return;
  const safe=()=>!document.body.classList.contains('padmode')?['film','crawl','title','cards'].includes(G.phase):!document.hidden;
  let busy=false;
