@@ -4204,7 +4204,7 @@ function xmWall(c){
  // wainscoting
  bands(c,X0,140,WW,58,['#4a2614','#55301a','#5e361c','#663c20']);r(X0,139,WW,2.4,'#8a5a32');r(X0,141.4,WW,1,'#2a140a');
  for(let x=X0+6;x<520;x+=44){rr(x,148,36,40,2,'rgba(30,14,6,.28)');r(x+1,149,34,1,'rgba(255,200,140,.12)');r(x+1,149,1,38,'rgba(255,200,140,.08)')}
- // big window on the left: snowy Monza at night
+ // big window on the left: snowy Rome at night
  const wx=-30,wy=30,ww=130,wh=106;
  rr(wx-6,wy-6,ww+12,wh+16,3,'#e8d8bc');r(wx-6,wy+wh+4,ww+12,4,'#cbb898');
  c.save();c.beginPath();c.rect(wx,wy,ww,wh);c.clip();
@@ -4601,7 +4601,7 @@ function drawPorpetta(t){
 }
 /* ---------- easter egg: a space-saga style opening crawl (our own text and music) ---------- */
 const CRAWL={
- open:["C'era 'na vorta, ar quarto piano","de 'n condominio de Monza...."],
+ open:["C'era 'na vorta, ar quarto piano","de 'n condominio de Roma...."],
  ep:'EPISODIO XI',title:"AR CENONE SE MENA",
  paras:["È la vigija de Natale. L'arbero è acceso, er camino scoppietta e la tavola der cenone è apparecchiata. Pe' l'occasione so' arivati pure Giulia, Lucio e Lavinia, e la casa è piena come 'n'ovo.",
   "Giulia c'ha la borsetta in mano e Nora sotto ar braccio. Lucio ariva co' calma, come sempre. Lavinia s'è appennicata già all'antipasto. Er Manager in ciabatte chiude la call.",
@@ -4832,7 +4832,7 @@ requestAnimationFrame(frame);
    On a public address (e.g. GitHub Pages): a direct WebRTC link through PeerJS, no login. */
 const PUBLIC=!window.claude;
 /* auto-update on the public site: if a newer build is online, reload (only where nothing is lost) */
-const BUILD='202612241713';
+const BUILD='202612241715';
 (()=>{if(!PUBLIC||!/^https?:/.test(location.protocol))return;
  const safe=()=>!document.body.classList.contains('padmode')?['film','crawl','title','cards'].includes(G.phase):!document.hidden;
  let busy=false;
