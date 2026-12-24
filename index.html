@@ -238,6 +238,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 const W=480,H=270,GY=236,D=Math.PI/180,GRAV=.36,SC=3;
 const cv=document.getElementById('g');let ctx=cv.getContext('2d');
 ctx.imageSmoothingEnabled=false;
+// older iPhones (iOS before 16.4) have no roundRect: draw it by hand, or every frame stops and the screen stays black
+(()=>{const rr=function(x,y,w,h,r){let q=Array.isArray(r)?r[0]:r;q=Math.max(0,Math.min(+q||0,Math.abs(w)/2,Math.abs(h)/2));
+ this.moveTo(x+q,y);this.lineTo(x+w-q,y);this.arcTo(x+w,y,x+w,y+q,q);this.lineTo(x+w,y+h-q);this.arcTo(x+w,y+h,x+w-q,y+h,q);this.lineTo(x+q,y+h);this.arcTo(x,y+h,x,y+h-q,q);this.lineTo(x,y+q);this.arcTo(x,y,x+q,y,q);this.closePath()};
+ for(const P of[window.CanvasRenderingContext2D,window.Path2D,window.OffscreenCanvasRenderingContext2D])if(P&&!P.prototype.roundRect)P.prototype.roundRect=rr})();
 const coarse=matchMedia('(pointer:coarse)').matches;
 if(coarse)document.documentElement.classList.add('coarse');
 
@@ -4828,7 +4832,7 @@ requestAnimationFrame(frame);
    On a public address (e.g. GitHub Pages): a direct WebRTC link through PeerJS, no login. */
 const PUBLIC=!window.claude;
 /* auto-update on the public site: if a newer build is online, reload (only where nothing is lost) */
-const BUILD='202612241700';
+const BUILD='202612241713';
 (()=>{if(!PUBLIC||!/^https?:/.test(location.protocol))return;
  const safe=()=>!document.body.classList.contains('padmode')?['film','crawl','title','cards'].includes(G.phase):!document.hidden;
  let busy=false;
