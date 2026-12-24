@@ -4531,8 +4531,20 @@ function logoCanvas(){
  c.save();c.translate(W/2+118,40);c.rotate(8*D);c.fillStyle='#0e0204';c.beginPath();c.moveTo(-18,-14);c.lineTo(18,-14);c.lineTo(22,0);c.lineTo(18,14);c.lineTo(-18,14);c.lineTo(-22,0);c.closePath();c.fill();
  c.fillStyle='#e8b030';c.beginPath();c.moveTo(-16,-12);c.lineTo(16,-12);c.lineTo(19.5,0);c.lineTo(16,12);c.lineTo(-16,12);c.lineTo(-19.5,0);c.closePath();c.fill();
  c.fillStyle='#b8101a';c.beginPath();c.moveTo(-14,-10);c.lineTo(14,-10);c.lineTo(17,0);c.lineTo(14,10);c.lineTo(-14,10);c.lineTo(-17,0);c.closePath();c.fill();
- c.font="15px Bungee, sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillStyle='#3a0204';c.fillText('IN',1,2.2);c.fillStyle='#fff6d0';c.fillText('IN',0,1);c.restore();
+ c.font="15px Bungee, sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillStyle='#3a0204';c.fillText('IN',1,2.2);c.fillStyle='#fff6d0';c.fillText('IN',0,1);
+ c.lineJoin='round';const hat=[[-15,-12],[14,-12],[10,-22],[2,-30],[16,-34],[24,-28]];c.fillStyle='#0e0204';c.strokeStyle='#0e0204';c.lineWidth=3;c.beginPath();hat.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();c.stroke();
+ c.fillStyle='#d4161e';c.beginPath();hat.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();c.fillStyle='#ff5a50';c.beginPath();c.moveTo(-10,-13);c.lineTo(0,-26);c.lineTo(3,-24);c.lineTo(-4,-13);c.fill();
+ c.fillStyle='#0e0204';c.beginPath();c.roundRect(-19,-17,37,9,4);c.fill();c.fillStyle='#fbf6ee';c.beginPath();c.roundRect(-18,-16,35,7,3.4);c.fill();c.fillStyle='#d8d0c4';c.fillRect(-16,-11,31,1.4);
+ c.fillStyle='#0e0204';c.beginPath();c.arc(24,-28,5.4,0,7);c.fill();c.fillStyle='#fbf6ee';c.beginPath();c.arc(24,-28,4.2,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(22.8,-29.4,1.4,0,7);c.fill();
+ c.restore();
  word('FAMIGLIA',W/2,118,60,[[0,'#fffbe0'],[.28,'#ffe24a'],[.5,'#ffaa1e'],[.5,'#ff6a12'],[.78,'#e0280e'],[1,'#8a0606']],10,'#2a0204','#7a1208',1,5,-3*D);
+ // the Christmas edition ribbon, with holly at both ends
+ c.save();c.translate(W/2,125);c.rotate(-3*D);const rib=(m,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(-122+m,-7+m*.6);c.lineTo(122-m,-7+m*.6);c.lineTo(112-m,0);c.lineTo(122-m,7-m*.6);c.lineTo(-122+m,7-m*.6);c.lineTo(-112+m,0);c.closePath();c.fill()};
+ c.fillStyle='#0e0204';c.fillRect(-126,-9,252,18);rib(0,'#0e0204');rib(2,'#e0b040');rib(3.2,'#1a6a32');c.fillStyle='rgba(255,255,255,.14)';c.fillRect(-108,-4.6,216,1.4);
+ c.font="11px Bungee, 'Press Start 2P', sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillStyle='#062a12';c.fillText("AR CENONE SE MENA!",.8,1.6);c.fillStyle='#fff6d0';c.fillText("AR CENONE SE MENA!",0,.6);
+ for(const sx of[-1,1]){c.save();c.translate(sx*104,-7);c.scale(sx,1);for(const[a,r]of[[-.5,0],[.5,0],[1.6,0]]){c.save();c.rotate(a);c.fillStyle='#0e0204';c.beginPath();c.ellipse(9,0,9.4,4.4,0,0,7);c.fill();c.fillStyle='#2a8a3a';c.beginPath();c.ellipse(9,0,8,3.2,0,0,7);c.fill();c.strokeStyle='#145a22';c.lineWidth=.8;c.beginPath();c.moveTo(2,0);c.lineTo(16,0);c.stroke();c.restore()}
+  for(const[x,y]of[[-1,-2],[2.6,-1],[.6,2]]){c.fillStyle='#0e0204';c.beginPath();c.arc(x,y,3.2,0,7);c.fill();c.fillStyle='#e0283a';c.beginPath();c.arc(x,y,2.3,0,7);c.fill();c.fillStyle='#ffb0b0';c.beginPath();c.arc(x-.7,y-.7,.7,0,7);c.fill()}c.restore()}
+ c.restore();
  if(document.fonts.check('40px Bungee'))logoCv=cv2;return cv2;
 }
 let sheenCv=null;
@@ -4568,10 +4580,10 @@ function drawPorpetta(t){
 /* ---------- easter egg: a space-saga style opening crawl (our own text and music) ---------- */
 const CRAWL={
  open:["C'era 'na vorta, ar quarto piano","de 'n condominio de Monza...."],
- ep:'EPISODIO X',title:"L'URTIMA PORPETTA",
- paras:["Da anni, drento 'sta casa, regna 'na pace fragile. Le porpette se spartiscono in parti uguali, er telecomando sta sempre davanti ar Manager in ciabatte e Isotta va a nasà tutto quello che c'è sur tavolo.",
-  "Ma stasera, ner piatto, ne è rimasta una sola. Er Manager in ciabatte chiude la call. Er Gamer mette in pausa. La Cosplayer se toje la parrucca. La Pazziente ha finito la pazzienza.",
-  "E sotto ar tavolo, ne l'ombra, 'na bassotta aspetta er momento giusto...."],
+ ep:'EPISODIO XI',title:"AR CENONE SE MENA",
+ paras:["È la vigija de Natale. L'arbero è acceso, er camino scoppietta e la tavola der cenone è apparecchiata. Pe' l'occasione so' arivati pure Giulia, Lucio e Lavinia, e la casa è piena come 'n'ovo.",
+  "Giulia c'ha la borsetta in mano e Nora sotto ar braccio. Lucio ariva co' calma, come sempre. Lavinia s'è appennicata già all'antipasto. Er Manager in ciabatte chiude la call.",
+  "Ma ner piatto è rimasta 'na porpetta sola. E sotto ar tavolo, ne l'ombra, 'na bassotta aspetta er momento giusto...."],
  OPEN:230,LOGO:250,SPEED:.9,U:760,YH:30,S0:.42,A:.8,B:1.5,cv:null,stars:null,lastP:0
 };
 CRAWL.TEXT=CRAWL.LOGO+150;
@@ -4619,7 +4631,7 @@ function drawCrawl(){
 }
 /* ---------- intro film: the fighters presented one by one, epic narration with a comic sting ---------- */
 const FILM={
- pro:[["ORA DE CENA."],["IN 'NA CASA COME TANTE,","CINQUE GUERRIERI SE PREPARANO","PE' LA BATTAJA FINALE..."],["...PE' L'URTIMA PORPETTA."]],
+ pro:[["VIGIJA DE NATALE.","ORA DER CENONE."],["IN 'NA CASA COME TANTE,","OTTO GUERRIERI SE PREPARANO","PE' LA BATTAJA FINALE..."],["...PE' L'URTIMA PORPETTA."]],
  who:{
   max:{col:'#1d4f8a',epic:["HA DOMATO MILLE RIUNIONI.","HA PIEGATO DIECIMILA EMAIL."],joke:["MO' JE MANCA SOLO 'NA COSA:","ER CARICABATTERIE."]},
   giulio:{col:'#3e5a66',epic:["DICIASSETT'ANNI.","MILLE BATTAJE VINTE ONLINE."],joke:["ZERO LETTI RIFATTI."]},
@@ -4629,7 +4641,7 @@ const FILM={
   lavinia:{col:'#24346a',epic:["SCHIACCIA COME 'N TORNADO.","FURMINA CO' 'NA PAROLA."],joke:["POI S'ADDORME","A METÀ DE LA FRASE."]},
   lucio:{col:'#4a3a26',epic:["ELEGANTE COME 'N CONTE.","FREDDO COME 'N CAFFÈ SHAKERATO."],joke:["ARIVA SEMPRE PE' URTIMO.","MA ARIVA."]},
   isotta:{col:'#8a1f2a',epic:["ARTA QUANTO 'N BARATTOLO."],joke:["PE' 'N BISCOTTO","TRADISCE TUTTI."]}},
- fin:[["UN SOLO DIVANO..."],["...TROPPO STRETTO PE' TUTTI."]],
+ fin:[["UN SOLO PANETTONE..."],["...TROPPO PICCOLO PE' TUTTI."]],
  PROT:[130,300,170],EACH:330,FIN:440
 };
 FILM.PRO=FILM.PROT.reduce((a,b)=>a+b,0);FILM.total=FILM.PRO+ROSTER.length*FILM.EACH+FILM.FIN;
@@ -4652,7 +4664,7 @@ function filmBars(k){const h=26*k;R(0,0,W,h,'#000');R(0,H-h,W,h,'#000')}
 function drawFilm(){
  const t=G.pt,f0=F;F=[];
  if(t<FILM.PRO){ // prologue over the night Colosseum
-  drawStage('sala');R(0,0,W,H,'rgba(6,2,14,.8)');drawPorpetta(t);
+  drawStage('natale');R(0,0,W,H,'rgba(6,2,14,.8)');drawPorpetta(t);
   let card=0,c0=0;while(card<2&&t>=c0+FILM.PROT[card]){c0+=FILM.PROT[card];card++}const ct=t-c0,len=FILM.PROT[card],a=Math.min(1,ct/20,(len-ct)/16);
   ctx.globalAlpha=Math.max(0,card===2?Math.min(1,ct/20):a);filmLines(FILM.pro[card],card===1?112:126,(ct-10)*(card===1?.55:.8),card===2?10:8,card===2?'#f2c230':'#f4ead8',16);ctx.globalAlpha=1;
   filmBars(1);
@@ -4678,8 +4690,8 @@ function drawFilm(){
   filmBars(1);
  }else{ // finale: everybody together, then the logo
   const s=t-FILM.PRO-ROSTER.length*FILM.EACH;
-  drawStage('colosseo');R(0,0,W,H,'rgba(20,10,6,'+(s<270?.6:.42)+')');
-  const xs=[52,148,240,332,428];outlined(()=>ROSTER.forEach((r,i)=>showFighter(r,xs[i],262,r.dog?1.05:.72,i<2?1:i>2?-1:1,s>270?'win':'idle')));
+  drawStage('natale');R(0,0,W,H,'rgba(20,10,6,'+(s<270?.6:.42)+')');
+  const nR=ROSTER.length,xs=ROSTER.map((r,i)=>34+i*(W-68)/(nR-1));outlined(()=>ROSTER.forEach((r,i)=>showFighter(r,xs[i],262,r.dog?1:.64,i<(nR-1)/2?1:-1,s>270?'win':'idle')));
   if(s<270){const card=Math.min(1,s/120|0),ct=s-card*120;filmLines(FILM.fin[card],100,(ct-6)*.9,card?10:12,card?'#f2c230':'#f4ead8')}
   else{G.tt=s-270;drawLogo(-2);if(s>320)T("E MO'... SE MENA!",W/2,138,12,'#fff6d0','center')}
   filmBars(Math.max(0,1-Math.max(0,s-270)/30));
@@ -4688,10 +4700,10 @@ function drawFilm(){
  if(t>40)T(G.filmKey||(AC&&AC.state==='running')?(coarse?'TOCCA OK PE\' SARTA\'':'INVIO PE\' SARTA\''):(coarse?'TOCCA PE\' L\'AUDIO':'PIGIA \'N TASTO PE\' L\'AUDIO'),W-6,H-14,5,'#9a8fb0','right',null);
 }
 function drawTitle(){
- drawStage('colosseo');R(0,0,W,H,'rgba(20,10,6,.42)');
+ drawStage('natale');R(0,0,W,H,'rgba(20,10,6,.42)');
  const g=ctx.createLinearGradient(0,170,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');ctx.fillStyle=g;ctx.fillRect(0,170,W,100);
- const xs=[52,148,240,332,428];
- outlined(()=>ROSTER.forEach((r,i)=>showFighter(r,xs[i],262,r.dog?1.05:.72,i<2?1:i>2?-1:(G.tick>>7)%2?1:-1,'idle')));
+ const nR=ROSTER.length,hR=Math.ceil(nR/2),xs=ROSTER.map((r,i)=>i<hR?28+i*(116/(hR-1)):W-28-(nR-1-i)*(116/(nR-hR-1)));
+ outlined(()=>ROSTER.forEach((r,i)=>showFighter(r,xs[i],262,r.dog?.95:.6,i<hR?1:-1,'idle')));
  G.tt=(G.tt||0)+1;const sh=G.tt>=14&&G.tt<22?(22-G.tt)*.6:0;ctx.save();ctx.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh);
  drawLogo(-2+Math.sin(G.tick*.05)*1.2);ctx.restore();
  if(G.tt>20){const sp=MENU.length>3?15:17,mh=MENU.length>3?13:14;MENU.forEach((s,i)=>{const on=G.menu===i,y=134-(MENU.length>3?2:0)+i*sp;R(150,y,180,mh,on?'rgba(232,179,48,.95)':'rgba(10,2,8,.7)');if(on){R(150,y,180,1,'#fff3c0');R(150,y+mh-1,180,1,'#8a5a10')}T(s,W/2,y+3,7,on?'#111':'#fff','center',on?null:'#000');if(on){T('▶',156,y+3.5,7,'#111','left',null)}});
@@ -4798,7 +4810,7 @@ requestAnimationFrame(frame);
    On a public address (e.g. GitHub Pages): a direct WebRTC link through PeerJS, no login. */
 const PUBLIC=!window.claude;
 /* auto-update on the public site: if a newer build is online, reload (only where nothing is lost) */
-const BUILD='202612241508';
+const BUILD='202612241514';
 (()=>{if(!PUBLIC||!/^https?:/.test(location.protocol))return;
  const safe=()=>!document.body.classList.contains('padmode')?['film','crawl','title','cards'].includes(G.phase):!document.hidden;
  let busy=false;
