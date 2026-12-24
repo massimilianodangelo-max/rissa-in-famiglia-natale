@@ -4433,10 +4433,10 @@ const CARDS={
  chiara:{bio:"Romana verace, schietta e genuina: te lo dice in faccia, poi te prepara la carbonara. Cor ventaglio rosso nun perdona nessuno.",
   forte:"Chicchere a raffica e la risposta sempre pronta",debole:"'N pochetto distratta",motto:"E mo' basta! Me sta a scappà la pazienza!",
   bars:[['MANATE',4],['FACCIA TOSTA',5],['PAZIENZA',1]]},
- giulia:{bio:"Sorella de Chiara, ma co' 'n'arma in più: l'occhi verdi. Quanno te guarda storto, te furmina sur posto. Gira sempre co' la borsetta rossa e co' Nora in braccio: nun sai mai quale delle due te arriva in faccia pe' prima.",
+ giulia:{bio:"Sorella de Chiara, co' l'occhi verdi che te furmineno sur posto. Gira sempre co' la borsetta rossa e Nora in braccio: nun sai mai quale delle due t'ariva in faccia pe' prima.",
   forte:"Uno sguardo che te inchioda da lontano",debole:"Senza Nora in braccio nun esce de casa",motto:"Nun me guardà così, che te furmino!",
   bars:[['SGUARDO',5],['ELEGANZA',4],['PAZIENZA',2]]},
- lavinia:{bio:"Fija de Giulia e Lucio. Ciglia finte lunghe 'n metro e 'na lingua più tajente de 'n cortello. Gioca a pallavolo: quanno schiaccia, er pallone nun lo rivedi più. E dorme ovunque: ar cinema, in macchina, pure a metà de 'na frase.",
+ lavinia:{bio:"Fija de Giulia e Lucio: ciglia finte lunghe 'n metro e lingua più tajente de 'n cortello. Quanno schiaccia, er pallone nun lo rivedi più. E s'addorme ovunque.",
   forte:"'Na schiacciata che sfonna er pavimento",debole:"Er cuscino: s'appennica ovunque",motto:"Ma che vòi? Chi te conosce? Ce stai, di'?",
   bars:[['SCHIACCIATA',5],['CIGLIA',5],['SVEJA',1]]},
  lucio:{bio:"Er marito de Giulia: elegante, cor cappotto bono e 'na calma che fa paura. Ar ristorante arriva quanno so' già ar dorce. Nun corre mai: tanto er tempo, dice lui, è suo.",
@@ -4810,7 +4810,7 @@ requestAnimationFrame(frame);
    On a public address (e.g. GitHub Pages): a direct WebRTC link through PeerJS, no login. */
 const PUBLIC=!window.claude;
 /* auto-update on the public site: if a newer build is online, reload (only where nothing is lost) */
-const BUILD='202612241514';
+const BUILD='202612241515';
 (()=>{if(!PUBLIC||!/^https?:/.test(location.protocol))return;
  const safe=()=>!document.body.classList.contains('padmode')?['film','crawl','title','cards'].includes(G.phase):!document.hidden;
  let busy=false;
