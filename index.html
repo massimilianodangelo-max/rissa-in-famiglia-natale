@@ -4819,7 +4819,7 @@ requestAnimationFrame(frame);
    On a public address (e.g. GitHub Pages): a direct WebRTC link through PeerJS, no login. */
 const PUBLIC=!window.claude;
 /* auto-update on the public site: if a newer build is online, reload (only where nothing is lost) */
-const BUILD='202612241519';
+const BUILD='202612241647';
 (()=>{if(!PUBLIC||!/^https?:/.test(location.protocol))return;
  const safe=()=>!document.body.classList.contains('padmode')?['film','crawl','title','cards'].includes(G.phase):!document.hidden;
  let busy=false;
@@ -4851,7 +4851,8 @@ let roomP=null;const getRoom=()=>roomP||(roomP=(async()=>{try{return window.clau
 let peerLib=null;const loadPeer=()=>peerLib||(peerLib=new Promise((ok,ko)=>{if(window.Peer)return ok(window.Peer);const s=document.createElement('script');s.src='peerjs.min.js';s.onload=()=>ok(window.Peer);s.onerror=ko;document.head.appendChild(s)}));
 function setStatus(p,on){const was=padOn[p];padOn[p]=!!on;
  if(p===1&&was&&!on&&G.mode===2&&['intro','fight'].includes(G.phase)&&!G.paused){G.paused=true;G.p2lost=true;G.toast=null}
- if(p===1&&on&&!was&&G.p2lost){G.p2lost=false;if(G.paused&&['intro','fight'].includes(G.phase)){G.paused=false;flashMsg('RIECCOLO! SE RIPIJA',150)}}if(p===1&&on&&!was){if(G.phase==='title')G.menu=1;else if(G.phase==='select'&&G.mode===1&&!G.done[0]){G.mode=2;G.done=[false,false];G.selRow=0}flashMsg('GIOCATORE 2 COLLEGATO!',150)}if(p===1){const s2=document.getElementById('inviteSt');if(s2){s2.textContent=on?'GIOCATORE 2: COLLEGATO':'CODICE '+GAMECODE()+' · G2: NUN C\'E\'';s2.classList.toggle('ok',!!on)}}const el=document.getElementById('st'+(p+1));if(!el)return;el.textContent='TELEFONO G'+(p+1)+(on?' · COLLEGATO':'');el.classList.toggle('on-ok',on)}
+ if(p===1&&on&&!was&&G.p2lost){G.p2lost=false;if(G.paused&&['intro','fight'].includes(G.phase)){G.paused=false;flashMsg('RIECCOLO! SE RIPIJA',150)}}if(p===1&&on&&!was){if(G.phase==='title')G.menu=1;else if(G.phase==='select'&&G.mode===1&&!G.done[0]){G.mode=2;G.done=[false,false];G.selRow=0}flashMsg('GIOCATORE 2 COLLEGATO!',150)}if(p===1){const s2=document.getElementById('inviteSt');if(s2){s2.textContent=on?'GIOCATORE 2: COLLEGATO':'CODICE '+GAMECODE()+' · G2: NUN C\'E\'';s2.classList.toggle('ok',!!on)}}const el=document.getElementById('st'+(p+1));if(!el)return;el.textContent='TELEFONO G'+(p+1)+(on?' · COLLEGATO':SIG?' · '+SIG:'');el.classList.toggle('on-ok',on)}
+let SIG='';const sigSet=t=>{if(SIG===t)return;SIG=t;for(const p of[0,1])setStatus(p,padOn[p])};
 function drawQR(p,url){const box=document.getElementById('qr'+p);if(!box)return;box.textContent='';try{const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),c=document.createElement('canvas'),u=Math.max(2,Math.floor(264/n));c.width=c.height=u*n;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#111';
  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(k*u,r*u,u,u);c.setAttribute('aria-label','Codice QR giocatore '+p);c.dataset.url=url;box.appendChild(c)}catch(e){}}
 // phone side: a link that sends the pressed buttons to the game
@@ -4861,16 +4862,22 @@ async function padLink(p,st,onStream){
   if(room)room.onConnection(c=>st(c?'Collegato':'Me sto a collegà…'),()=>st('Nun so\' collegato'));
   return{send:b=>{last=b;if(room)room.presence({pad:p,b}).catch(()=>{})}}}
  const room=QS.get('room');let conn=null,ok=false,last=0,peer=null,retry=null;
- const again=()=>{clearTimeout(retry);retry=setTimeout(connect,1500)};
- const connect=()=>{if(!peer||peer.destroyed)return;if(peer.disconnected){try{peer.reconnect()}catch(e){}return again()}
-  st('Me sto a collegà…');conn=peer.connect(room,{reliable:true});
-  conn.on('open',()=>{ok=true;st('Collegato');conn.send({p,b:last,v:WANTV})});
-  conn.on('close',()=>{ok=false;st('Riprovo…');again()});conn.on('error',()=>{ok=false;again()})};
- try{const Peer=await loadPeer();peer=new Peer(PCFG);
+ const again=()=>{clearTimeout(retry);retry=setTimeout(()=>{retry=null;connect()},1500)};
+ let Peer=null;
+ const mkPeer=()=>{try{peer&&peer.destroy()}catch(e){}peer=new Peer(PCFG);
   peer.on('open',connect);
   peer.on('call',call=>{try{call.answer()}catch(e){}call.on('stream',s=>onStream&&onStream(s))});
-  peer.on('error',e=>{ok=false;st(e&&e.type==='peer-unavailable'?'Er gioco nun se trova':'Riprovo…');again()});
-  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}})}catch(e){st('Nun so\' collegato')}
+  peer.on('error',e=>{const t=e&&e.type;if(t!=='peer-unavailable'&&conn&&conn.open)return; // the direct link to the game still works
+   ok=false;st(t==='peer-unavailable'?'Er gioco nun se trova, riprovo…':'Riprovo…');again()});
+  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}})};
+ const connect=()=>{if(!Peer)return;if(!peer||peer.destroyed){mkPeer();return}if(conn&&conn.open&&ok)return;if(peer.disconnected){try{peer.reconnect()}catch(e){}return again()}if(!peer.open)return again()
+  st('Me sto a collegà…');try{conn&&conn.close()}catch(e){}const c=peer.connect(room,{reliable:true});conn=c;
+  c.on('open',()=>{if(conn!==c)return;ok=true;st('Collegato');c.send({p,b:last,v:WANTV})});
+  c.on('close',()=>{if(conn!==c)return;ok=false;st('Riprovo…');again()});c.on('error',()=>{if(conn!==c)return;ok=false;again()});
+  setTimeout(()=>{if(conn===c&&!c.open){try{c.close()}catch(e){}conn=null;again()}},8000)};
+ try{Peer=await loadPeer();mkPeer()}catch(e){st('Nun so\' collegato')}
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!ok)connect()});
+ setInterval(()=>{if(peer&&!peer.destroyed&&peer.disconnected){try{peer.reconnect()}catch(e){}}if(!ok&&!retry)connect()},5000);
  setInterval(()=>{if(ok&&conn)try{conn.send({p,b:last,v:WANTV})}catch(e){}},1000);
  return{send:b=>{last=b;if(ok&&conn)try{conn.send({p,b,v:WANTV})}catch(e){}}};
 }
@@ -4926,17 +4933,29 @@ async function hostPads(){
  const slot=[null,null],seen=[0,0];
  setInterval(()=>{for(const p of[0,1])if(slot[p]&&performance.now()-seen[p]>6000){slot[p]=null;applyPad(p,0);setStatus(p,false)}},1000);
  let Peer;try{Peer=await loadPeer()}catch(e){return}
+ let peer=null,again=null,wasOpen=false,idTry=0;
+ const restart=ms=>{if(again)return;again=setTimeout(()=>{again=null;start()},ms)};
  const start=()=>{for(const p of[1,2])drawQR(p,base+'?pad='+p+'&room='+id+extra);
-  const peer=new Peer(id,PCFG);
+  try{peer&&peer.destroy()}catch(e){}
+  peer=new Peer(id,PCFG);
+  peer.on('open',()=>{wasOpen=true;idTry=0;sigSet('')});peer.on('disconnected',()=>{if(slot[0]||slot[1])return;sigSet('RICOLLEGO…')});
   peer.on('connection',conn=>{
    conn.on('data',d=>{if(!d||(d.p!==1&&d.p!==2))return;const p=d.p-1;if(slot[p]&&slot[p]!==conn)try{slot[p].close()}catch(e){}
     slot[p]=conn;conn.pp=p;seen[p]=performance.now();applyPad(p,(d.b|0)&2047);setStatus(p,true);
     if(d.v&&!conn.media){try{conn.media=peer.call(conn.peer,liveStream());capVideo(conn.media)}catch(e){conn.media=null}}});
    conn.on('close',()=>{try{conn.media&&conn.media.close()}catch(e){}const p=conn.pp;if(p!=null&&slot[p]===conn){slot[p]=null;applyPad(p,0);setStatus(p,false)}})});
-  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
-  peer.on('error',e=>{if(e&&e.type==='unavailable-id'){peer.destroy();id=mk();try{localStorage.setItem('rifn-room',id)}catch(_){}start()}});
+  const me=peer;
+  peer.on('disconnected',()=>{if(me!==peer)return;try{me.reconnect()}catch(e){restart(2000)}});
+  peer.on('error',e=>{if(me!==peer)return;const t=e&&e.type;
+   // our own room still held by the server after a drop: wait for it, so the codes on the phones keep working
+   if(t==='unavailable-id'){try{me.destroy()}catch(_){}if(wasOpen&&idTry<8){idTry++;restart(3000);return}wasOpen=false;id=mk();try{localStorage.setItem('rifn-room',id)}catch(_){}restart(300);return}
+   if(t==='peer-unavailable'||t==='webrtc')return;
+   sigSet('SERVER NUN RAGGIUNGIBILE, RIPROVO…');if(me.destroyed)restart(3000)});
   window.__peer=peer};
  start();
+ // laptop asleep, tablet locked, wifi hiccup: get the room back by ourselves
+ setInterval(()=>{if(!peer||again)return;if(peer.destroyed)restart(100);else if(peer.disconnected){try{peer.reconnect()}catch(e){restart(1000)}}},4000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&peer&&!again&&(peer.destroyed||peer.disconnected))restart(100)});
  // the link for a player far away: the controller with the live game behind it
  const box=document.querySelector('.remote');if(box){const url=()=>base+'?pad=2&room='+id+'&v=1'+extra,inp=document.getElementById('remoteUrl'),btn=document.getElementById('shareRemote');
   inp.value=url();setInterval(()=>{if(inp.value!==url())inp.value=url()},2000);inp.addEventListener('focus',()=>inp.select());
