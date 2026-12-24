@@ -307,11 +307,12 @@ const mf=m=>440*2**((m-69)/12);
 function seqBars(bars){const ev={};let s=0;for(const bar of bars){for(const[m,l]of bar){if(m!=null)ev[s]=[m,l];s+=l}}return ev}
 function patBars(roots,pat,len=16){const ev={};roots.forEach((r,b)=>pat.forEach((o,i)=>{if(o!=null)ev[b*len+i*(len/pat.length)]=[r+o,len/pat.length]}));return ev}
 function arpBars(chords,len=16){const ev={};chords.forEach((c,b)=>{for(let i=0;i<len;i++)ev[b*len+i]=[c[i%c.length],1]});return ev}
+function stabBars(chords,steps,len=2){const ev={};chords.forEach((c,b)=>steps.forEach(i=>{ev[b*16+i]=[c,len]}));return ev}
 function padBars(chords){const ev={};chords.forEach((c,b)=>{ev[b*16]=[c,16]});return ev}
 const TRACKS={
  // the intro saga: driving and heroic, A minor: i - VI - III - VII ... i - iv - V
  saga:(()=>{const roots=[33,29,36,31,33,26,28,28],ch=[[57,60,64],[53,57,60],[60,64,67],[55,59,62],[57,60,64],[50,53,57],[52,56,59],[52,56,59]];
-  return{bpm:116,len:128,voices:[
+  return{bpm:126,len:128,voices:[
    {type:'sawtooth',vol:.05,cut:620,ev:patBars(roots,[0,0,12,0,0,12,0,7])},
    {type:'square',vol:.016,cut:1400,ev:patBars(roots,[24,null,null,24,null,null,24,null])},
    {type:'triangle',vol:.04,chord:true,ev:padBars(ch)},
@@ -319,24 +320,30 @@ const TRACKS={
     [[69,3],[69,1],[72,4],[76,4],[74,4]],[[72,3],[69,1],[65,4],[64,8]],[[67,3],[67,1],[72,4],[76,4],[79,4]],[[78,3],[74,1],[71,4],[67,8]],
     [[76,3],[76,1],[79,4],[81,4],[79,4]],[[77,3],[74,1],[72,4],[69,8]],[[68,3],[71,1],[76,4],[80,4],[76,4]],[[81,8],[80,8]]])}],
    drums:{k:[0,3,8,10],s:[4,12],h:[0,2,4,6,8,10,12,14],fill:{s:[120,121,122,124,125,126,127]}}}})(),
- // epic and stately, D minor: i - VI - VII - V
- title:(()=>{const roots=[38,34,36,33,38,34,36,33],ch=[[62,65,69],[58,62,65],[60,64,67],[61,64,69]];
-  return{bpm:104,len:128,voices:[
-   {type:'sawtooth',vol:.05,cut:900,ev:patBars(roots,[0,null,12,0,null,0,12,7])},
-   {type:'triangle',vol:.03,chord:true,ev:padBars([...ch,...ch])},
-   {type:'square',vol:.035,cut:2600,ev:seqBars([
-    [[74,4],[76,2],[77,2],[76,4],[74,4]],[[77,6],[74,2],[70,4],[72,4]],[[76,4],[79,4],[77,2],[76,2],[72,4]],[[73,4],[76,4],[81,8]],
-    [[81,4],[79,2],[77,2],[76,4],[74,4]],[[77,4],[74,4],[70,4],[74,4]],[[72,4],[76,4],[79,4],[84,4]],[[85,4],[81,4],[76,4],[73,4]]])}],
-   drums:{k:[0,10],s:[8],h:[0,4,8,12],fill:{s:[120,122,124,126]}}}})(),
- // driving fight theme, E minor: i - VI - VII - V
- fight:(()=>{const roots=[40,36,38,35,40,36,38,35],ch=[[64,67,71,76],[60,64,67,72],[62,66,69,74],[63,66,71,75]];
-  return{bpm:150,len:128,voices:[
-   {type:'square',vol:.04,cut:700,ev:patBars(roots,[0,12,0,12,0,12,0,12,0,12,0,12,0,12,10,12])},
-   {type:'square',vol:.014,cut:3200,ev:arpBars([...ch,...ch])},
-   {type:'sawtooth',vol:.03,cut:2400,ev:seqBars([
-    [[null,16]],[[null,16]],[[null,8],[74,2],[76,2],[78,4]],[[75,4],[78,4],[83,8]],
-    [[76,3],[79,3],[83,2],[81,4],[79,4]],[[79,3],[76,3],[72,2],[76,8]],[[78,3],[81,3],[86,2],[83,4],[81,4]],[[78,4],[75,4],[71,4],[78,4]]])}],
-   drums:{k:[0,6,8,10],s:[4,12],h:[0,2,4,6,8,10,12,14],fill:{s:[120,121,122,124,125,126,127]}}}})(),
+ // menu: bouncy and festive arcade, D minor with sleigh bells
+ title:(()=>{const Dm=[62,65,69],Bb=[58,62,65],C=[60,64,67],A=[61,64,69],Gm=[55,58,62],F=[57,60,65];
+  const roots=[38,38,34,36,38,38,31,33],ch=[Dm,Dm,Bb,C,Dm,Dm,Gm,A];
+  return{bpm:138,len:128,voices:[
+   {type:'sawtooth',vol:.05,cut:820,ev:patBars(roots,[0,null,12,0,null,12,0,12,0,null,12,0,7,null,10,12])},
+   {type:'sawtooth',vol:.026,cut:2000,det:9,chord:true,ev:stabBars(ch,[3,6,11,14])},
+   {type:'square',vol:.034,cut:3000,ev:seqBars([
+    [[74,2],[77,2],[81,4],[79,2],[77,2],[76,2],[77,2]],[[74,6],[72,2],[74,8]],[[70,2],[74,2],[77,4],[79,2],[77,2],[74,2],[72,2]],[[76,4],[79,4],[84,8]],
+    [[81,2],[84,2],[86,4],[84,2],[81,2],[79,2],[81,2]],[[77,6],[76,2],[74,8]],[[70,2],[74,2],[79,4],[77,2],[74,2],[70,2],[74,2]],[[73,4],[76,4],[81,8]]])}],
+   drums:{k:[0,6,8,14],s:[4,12],h:[2,6,10,14],j:[0,2,4,6,8,10,12,14],fill:{s:[120,122,124,125,126,127]}}}})(),
+ // fight: fast and punchy, 90s arcade style. E minor, A section riff, B section soaring
+ fight:(()=>{const Em=[64,67,71],D=[62,66,69],C=[60,64,67],Bm=[59,62,66],B=[59,63,66],Am=[57,60,64];
+  const roots=[40,40,38,38,40,40,36,38, 36,38,35,40,36,38,35,35],ch=[Em,Em,D,D,Em,Em,C,D, C,D,Bm,Em,C,D,B,B];
+  const stabs={};ch.forEach((c,b)=>{const at=b<8?[6,14]:[0,10];at.forEach(i=>stabs[b*16+i]=[c,b<8?2:3])});stabs[7*16+12]=[D,1];stabs[7*16+13]=[D,1];
+  return{bpm:158,len:256,voices:[
+   {type:'sawtooth',vol:.056,cut:900,ev:patBars(roots,[0,null,0,12,null,0,12,null,0,null,0,12,null,10,12,7])},
+   {type:'sawtooth',vol:.03,cut:2200,det:10,chord:true,ev:stabs},
+   {type:'square',vol:.011,cut:3600,ev:arpBars(ch.map(c=>[c[0]+12,c[1]+12,c[2]+12,c[1]+12]))},
+   {type:'sawtooth',vol:.036,cut:2900,det:6,ev:seqBars([
+    [[76,3],[79,3],[81,2],[83,4],[81,2],[79,2]],[[78,3],[76,3],[74,2],[76,8]],[[74,3],[78,3],[81,2],[83,4],[86,4]],[[85,3],[83,3],[81,2],[78,8]],
+    [[76,3],[79,3],[81,2],[83,4],[88,4]],[[86,3],[83,3],[79,2],[83,8]],[[84,3],[83,3],[79,2],[76,4],[79,4]],[[78,4],[81,4],[83,2],[85,2],[86,4]],
+    [[79,6],[76,2],[84,8]],[[83,6],[81,2],[78,8]],[[78,4],[81,4],[83,4],[86,4]],[[88,12],[86,2],[83,2]],
+    [[84,6],[83,2],[79,8]],[[81,6],[83,2],[86,8]],[[87,8],[86,4],[83,4]],[[83,4],[87,4],[90,8]]])}],
+   drums:{k:[0,3,8,10,11],s:[4,12],h:[0,2,4,6,8,10,12,14],t:[],fill:{s:[120,121,122,123,124,125,126,127]}}}})(),
  // easter-egg space fanfare: original, C minor, brassy and solemn
  space:(()=>{const roots=[36,32,36,34,39,32,31,36],ch=[[60,63,67],[56,60,63],[60,63,67],[58,62,65],[63,67,70],[56,60,63],[55,59,62],[60,63,67]];
   return{bpm:92,len:128,voices:[
@@ -357,17 +364,19 @@ const TRACKS={
 };
 function musicOut(){if(!MUS.out){MUS.out=AC.createGain();MUS.out.gain.value=muted?0:.9;MUS.out.connect(aOut());
   const n=AC.sampleRate*.4|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;MUS.nb=b}return MUS.out}
-function mVoice(type,m,t,d,vol,cut){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(mf(m),t);
+function mVoice(type,m,t,d,vol,cut,det){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(mf(m),t);
  let node=o;if(cut){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=cut;o.connect(f);node=f}
+ if(det){const o2=AC.createOscillator();o2.type=type;o2.frequency.setValueAtTime(mf(m),t);o2.detune.value=det;o.detune.value=-det;o2.connect(cut?node:g);o2.start(t);o2.stop(t+d);vol*=.7}
  node.connect(g);g.connect(musicOut());g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol*.75,t+Math.min(d*.5,.08));g.gain.linearRampToValueAtTime(0,t+d*.95);o.start(t);o.stop(t+d)}
 function mDrum(k,t){const out=musicOut();
- if(k==='k'){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(out);o.start(t);o.stop(t+.18);return}
+ if(k==='k'){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(40,t+.11);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(out);o.start(t);o.stop(t+.18);return}
+ if(k==='j'){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=MUS.nb;f.type='bandpass';f.frequency.value=9500;f.Q.value=3;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);s.connect(f);f.connect(g);g.connect(out);s.start(t,Math.random()*.2);s.stop(t+.1);return}
  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),d=k==='s'?.13:.035;s.buffer=MUS.nb;f.type=k==='s'?'bandpass':'highpass';f.frequency.value=k==='s'?1800:7000;
- g.gain.setValueAtTime(k==='s'?.09:.025,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(out);s.start(t,Math.random()*.2);s.stop(t+d)}
+ g.gain.setValueAtTime(k==='s'?.12:.025,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(out);s.start(t,Math.random()*.2);s.stop(t+d)}
 function musicStep(tr,st,t,spb){
- for(const v of tr.voices){const e=v.ev[st];if(!e)continue;const d=e[1]*spb;if(v.chord)e[0].forEach(m=>mVoice(v.type,m,t,d,v.vol/1.6,v.cut));else mVoice(v.type,e[0],t,d,v.vol,v.cut)}
- const D=tr.drums,b=st%16,fill=D.fill&&D.fill.s&&st>=120;
- if(D.k.includes(b))mDrum('k',t);if(fill?D.fill.s.includes(st):D.s.includes(b))mDrum('s',t);if(D.h.includes(b))mDrum('h',t);
+ for(const v of tr.voices){const e=v.ev[st];if(!e)continue;const d=e[1]*spb;if(v.chord)e[0].forEach(m=>mVoice(v.type,m,t,d,v.vol/1.6,v.cut,v.det));else mVoice(v.type,e[0],t,d,v.vol,v.cut,v.det)}
+ const D=tr.drums,b=st%16,s128=st%128,fill=D.fill&&D.fill.s&&s128>=120;
+ if(D.k.includes(b))mDrum('k',t);if(fill?D.fill.s.includes(s128):D.s.includes(b))mDrum('s',t);if(D.h.includes(b))mDrum('h',t);if(D.j&&D.j.includes(b))mDrum('j',t);
 }
 function musicTick(){
  if(!AC||AC.state!=='running'||!MUS.cur)return;const tr=TRACKS[MUS.cur],spb=60/tr.bpm/4;
@@ -4819,7 +4828,7 @@ requestAnimationFrame(frame);
    On a public address (e.g. GitHub Pages): a direct WebRTC link through PeerJS, no login. */
 const PUBLIC=!window.claude;
 /* auto-update on the public site: if a newer build is online, reload (only where nothing is lost) */
-const BUILD='202612241647';
+const BUILD='202612241651';
 (()=>{if(!PUBLIC||!/^https?:/.test(location.protocol))return;
  const safe=()=>!document.body.classList.contains('padmode')?['film','crawl','title','cards'].includes(G.phase):!document.hidden;
  let busy=false;
