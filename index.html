@@ -962,7 +962,7 @@ function Ln(pts,c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.l
 function Q(pts,c){const n=pts.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];ctx.fillStyle=c;ctx.beginPath();const s0=m(pts[n-1],pts[0]);ctx.moveTo(s0[0],s0[1]);for(let i=0;i<n;i++){const p=pts[i],q=m(p,pts[(i+1)%n]);ctx.quadraticCurveTo(p[0],p[1],q[0],q[1])}ctx.fill()}
 function drawHead(L,blink){
  if(L.kind==='dog'){ctx.save();ctx.translate(-12,-22);dogHead(L,0,0,0,0,false);ctx.restore();return}
- if(L.kind==='poodle'){ctx.save();ctx.translate(-10,-26);ctx.scale(1.15,1.15);poodleHead(L,0,0,0,0,false,false);ctx.restore();return}
+ if(L.kind==='poodle'){ctx.save();ctx.translate(-6,-20);ctx.scale(.85,.85);poodleHead(L,0,0,0,0,false,false);ctx.restore();return}
  if(L.style==='viola')return violaHead(L,blink);
  if(L.style==='chiara')return chiaraHead(L,blink);
  if(L.style==='giulio')return giulioHead(L,blink);
@@ -4957,7 +4957,7 @@ requestAnimationFrame(frame);
    On a public address (e.g. GitHub Pages): a direct WebRTC link through PeerJS, no login. */
 const PUBLIC=!window.claude;
 /* auto-update on the public site: if a newer build is online, reload (only where nothing is lost) */
-const BUILD='202612251230';
+const BUILD='202612251234';
 (()=>{if(!PUBLIC||!/^https?:/.test(location.protocol))return;
  const safe=()=>!document.body.classList.contains('padmode')?['film','crawl','title','cards'].includes(G.phase):!document.hidden;
  let busy=false;
