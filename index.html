@@ -483,8 +483,8 @@ const ISOTTA={
 };
 const NORA={
  id:'nora',name:'NORA',title:'LA FIFONA',stats:'TREMA, MA TE FREGA',k:1,dog:true,fearful:true,stunMul:.85,
- hb:{w:26,h:40,ch:28},altName:'MAJONCINO DE NATALE',
- look:{kind:'poodle',sz:.5,coat:'#ecd1a6',coatD:'#c9a87c',coatL:'#fbead0',face:'#e8cb9e',ear:'#dbb98a',nose:'#1d1613',eye:'#160f0c',collar:'#f0ebe2',sweater:null},
+ hb:{w:30,h:44,ch:30},altName:'MAJONCINO DE NATALE',
+ look:{kind:'poodle',sz:.67,coat:'#ecd1a6',coatD:'#c9a87c',coatL:'#fbead0',face:'#e8cb9e',ear:'#dbb98a',nose:'#1d1613',eye:'#160f0c',collar:'#f0ebe2',sweater:null},
  alt:{sweater:'#c4162a',sweaterD:'#8e0e1c',sweaterL:'#f4f2ec',collar:'#1f7a3a'},
  quips:['WOF?','AIUTO!','ME NASCONNO','BAU... FORSE'],winQuip:'HO VINTO? DAVERO?',
  walk:2.0,back:1.7,jump:6.4,
@@ -689,7 +689,7 @@ function step(f){
    if(M.type==='watch'&&f.t>=M.st&&(f.t-M.st)%7===0&&f.t-M.st<21)spawnWatch(f,M,(f.t-M.st)/7);
    if(M.type==='tstop'&&f.t===M.st)timeStop(f);
    if(M.type==='yap'&&f.t===M.st)spawnYap(f,M);
-   if(M.type==='pee'&&f.t===M.st){dropPuddle(f,1);texts.push({s:'OPS...',x:f.x,y:f.y-40,t:40,c:'#ffe58a'})}
+   if(M.type==='pee'&&f.t===M.st){dropPuddle(f,1);texts.push({s:'OPS...',x:f.x,y:f.y-48,t:40,c:'#ffe58a'})}
    if(M.type==='gust'&&f.t===M.st)spawnGust(f,M);
    if(M.type==='zzz'&&f.t>=M.st&&f.t<M.st+42&&(f.t-M.st)%6===0)spawnZz(f,M,(f.t-M.st)/6);
    if(M.type==='comic'&&f.t===M.st)spawnComic(f,M);
@@ -783,10 +783,10 @@ function timeStop(f){const o=other(f),T=150;G.tstop=T;projs=projs.filter(p=>(p.o
  texts.push({s:'TIC... TAC...',x:W/2,y:104,t:90,c:'#ffe08a'});SFX.tick()}
 function spawnSpike(f,M){const o=other(f),x0=f.x+f.dir*14*f.k,y0=f.y-132*f.k,ty=o.y-oh(f)*.5,n=Math.max(8,Math.abs(o.x-x0)/M.speed);
  projs.push({owner:f,kind:'vball',x:x0,y:y0,vx:f.dir*M.speed,vy:Math.max(.6,Math.min(3.8,(ty-y0)/n)),M,spin:0});SFX.heavy()}
-function spawnYap(f,M){projs.push({owner:f,kind:'yap',x:f.x+f.dir*14,y:f.y-16,vx:f.dir*M.speed,vy:0,M,spin:0,life:46});SFX.bark()}
+function spawnYap(f,M){projs.push({owner:f,kind:'yap',x:f.x+f.dir*18,y:f.y-21,vx:f.dir*M.speed,vy:0,M,spin:0,life:46});SFX.bark()}
 // Nora's puddle: stays on the floor, whoever steps on it (but her) slips
-function dropPuddle(f,sz){puddles=puddles.filter(q=>q.owner!==f);puddles.push({x:Math.max(16,Math.min(W-16,f.x)),w:26*sz,t:480,g:0,owner:f});SFX.heart()}
-function fearPee(f){if(puddles.some(q=>q.owner===f)||G.tick-(f.lastFear||-1e4)<480)return;f.lastFear=G.tick;dropPuddle(f,.75);texts.push({s:'CHE PAURA!',x:f.x,y:f.y-44,t:45,c:'#ffe58a'})}
+function dropPuddle(f,sz){puddles=puddles.filter(q=>q.owner!==f);puddles.push({x:Math.max(16,Math.min(W-16,f.x)),w:30*sz,t:480,g:0,owner:f});SFX.heart()}
+function fearPee(f){if(puddles.some(q=>q.owner===f)||G.tick-(f.lastFear||-1e4)<480)return;f.lastFear=G.tick;dropPuddle(f,.75);texts.push({s:'CHE PAURA!',x:f.x,y:f.y-52,t:45,c:'#ffe58a'})}
 function spawnGust(f,M){projs.push({owner:f,kind:'gust',x:f.x+f.dir*20*f.k,y:f.y-70*f.k,vx:f.dir*M.speed,vy:0,M,spin:0,life:34});SFX.fan()}
 function spawnZz(f,M,i){const last=i===6,y0=f.y-Math.max(14,oh(f)*[.8,.5,.7,.35,.6,.45,.55][i]);projs.push({owner:f,kind:'zz',x:f.x+f.dir*16*f.k,y:y0,y0,ph:i*1.3,vx:f.dir*(2.6+i*.12),vy:0,M:last?Object.assign({},M,{dmg:75,kd:true,sfx:'heavy'}):M,spin:0,sz:8+(i%3)*2+(last?6:0)});if(i%2===0)SFX.whoosh()}
 function spawnNora(f,M){projs.push({owner:f,own0:f,kind:'nora',x:f.x+f.dir*18*f.k,y:f.y-96*f.k,vx:f.dir*3.2,vy:-3.6,g:.22,M,spin:0,hits:0,cd:0,life:0});SFX.bark()}
@@ -4957,7 +4957,7 @@ requestAnimationFrame(frame);
    On a public address (e.g. GitHub Pages): a direct WebRTC link through PeerJS, no login. */
 const PUBLIC=!window.claude;
 /* auto-update on the public site: if a newer build is online, reload (only where nothing is lost) */
-const BUILD='202612251157';
+const BUILD='202612251230';
 (()=>{if(!PUBLIC||!/^https?:/.test(location.protocol))return;
  const safe=()=>!document.body.classList.contains('padmode')?['film','crawl','title','cards'].includes(G.phase):!document.hidden;
  let busy=false;
